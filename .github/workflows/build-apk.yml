@@ -24,7 +24,7 @@ jobs:
       - name: Dar permiso a gradlew
         run: chmod +x gradlew
       - name: Compilar APK de prueba (debug)
-        run: ./gradlew assembleGenericDebug
+        run: ./gradlew assembleGenericDebug -PnoSplits
       - name: Subir APK
         uses: actions/upload-artifact@v4
         with:
