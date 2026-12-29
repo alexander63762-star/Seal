@@ -3,6 +3,7 @@ accompanist = "0.34.0"
 androidGradlePlugin = "8.13.2"
 androidxComposeBom = "2025.10.01"
 androidxCore = "1.17.0"
+documentfile = "1.0.1"
 androidMaterial = "1.13.0"
 androidxAppCompat = "1.7.1"
 androidxActivity = "1.10.1"
@@ -109,6 +110,7 @@ youtubedl-android-ffmpeg = { group = "io.github.junkfood02.youtubedl-android", n
 youtubedl-android-aria2c = { group = "io.github.junkfood02.youtubedl-android", name = "aria2c", version.ref = "youtubedlAndroid" }
 
 mmkv = { group = "com.tencent", name = "mmkv", version.ref = "mmkv" }
+androidx-documentfile = { group = "androidx.documentfile", name = "documentfile", version.ref = "documentfile" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }
@@ -147,4 +149,5 @@ youtubedlAndroid = ["youtubedl-android-library",
 core = ["androidx-activity-compose",
     "android-material",
     "androidx-appcompat",
-    "androidx-core-ktx"]
+    "androidx-core-ktx",
+    "androidx-documentfile"]
