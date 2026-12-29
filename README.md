@@ -1,3 +1,7 @@
+> **Fork mantenido por Alejandro** — Este es un fork de [Seal](https://github.com/JunkFood02/Seal), creado originalmente por **[JunkFood02](https://github.com/JunkFood02)** y sus contribuidores, a quienes pertenece todo el crédito por la aplicación original. Este fork solo busca mantenerlo actualizado, bajo la misma licencia GPL-3.0. Ver [NOTICE.md](NOTICE.md).
+>
+> *Fork maintained by Alejandro — all credit for the original app belongs to [JunkFood02](https://github.com/JunkFood02) and the Seal contributors. This fork only aims to keep it updated, under the same GPL-3.0 license.*
+
 <div align="center">
 
 <img width="" src="fastlane/metadata/android/en-US/images/icon.png"  width=160 height=160  align="center">
