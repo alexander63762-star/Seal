@@ -33,7 +33,7 @@ val currentVersionCode = currentVersion.code.toInt()
 // Genera el icono launcher desde el logotipo incluido en assets/foca-logo.b64.
 val generateFocaIcon by tasks.registering {
     doLast {
-        val encoded = file("assets/foca-logo.b64").readText().replace("\s".toRegex(), "")
+        val encoded = file("assets/foca-logo.b64").readText().replace("\\s+".toRegex(), "")
         val source = ImageIO.read(ByteArrayInputStream(Base64.getDecoder().decode(encoded)))
         fun writeScaled(target: java.io.File, size: Int) {
             target.parentFile.mkdirs()
