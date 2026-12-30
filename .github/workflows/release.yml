@@ -1,0 +1,58 @@
+name: Publicar release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Instalar plataforma y herramientas Android
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;27.0.12077973"
+
+      - name: Compilar APK de prueba (debug)
+        run: ./gradlew assembleGenericDebug -PnoSplits
+
+      - name: Publicar release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<'EOF'
+          # Neko v0.2.0-beta para Android 🐱
+
+          La app cambia de nombre y logotipo: antes Foca Descargas, ahora **Neko**, con su gatito. Se instala encima de la versión anterior.
+
+          ## Qué cambió
+          - Nuevo nombre visible: Neko, con logotipo de gato.
+          - Corrección del error de descarga de YouTube: motor JavaScript QuickJS y scripts EJS que yt-dlp ahora necesita.
+          - Menú sin apartado Patrocinador, igual que antes.
+
+          ## Créditos y licencia
+          Neko es un fork permitido de Seal, creado originalmente por JunkFood02 y sus contribuidores, a quienes pertenece todo el crédito por la aplicación original. No es un proyecto creado desde cero ni está afiliado al autor original. Licencia GPL-3.0. Proyecto original: https://github.com/JunkFood02/Seal
+
+          ## Aviso beta
+          Versión de prueba firmada como debug. La primera descarga de YouTube puede tardar un poco más mientras se resuelve el reto. Descarga solo contenido que tengas derecho a guardar.
+          EOF
+          APK=$(find app/build/outputs/apk -name 'Neko-*.apk' | head -1)
+          echo "APK: $APK"
+          ls -l "$APK"
+          if gh release view v0.2.0-beta >/dev/null 2>&1; then
+            gh release upload v0.2.0-beta "$APK" --clobber
+          else
+            gh release create v0.2.0-beta "$APK" --title "Neko v0.2.0-beta para Android" --notes-file notes.md --latest
+          fi
