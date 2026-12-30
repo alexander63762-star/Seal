@@ -1,6 +1,8 @@
+# Foca Descargas para Android
+
 # Créditos / Credits
 
-Este repositorio es un *fork* de **Seal**, creado y mantenido originalmente por **[JunkFood02](https://github.com/JunkFood02)** junto con sus contribuidores.
+Esta aplicación, Foca Descargas, es un *fork* de **Seal**, creado y mantenido originalmente por **[JunkFood02](https://github.com/JunkFood02)** junto con sus contribuidores.
 
 - Proyecto original: https://github.com/JunkFood02/Seal
 - Autor original: JunkFood02
@@ -10,4 +12,4 @@ Todo el crédito por la aplicación original, su diseño y su código es de Junk
 
 ---
 
-This repository is a fork of **Seal**, originally created and maintained by **[JunkFood02](https://github.com/JunkFood02)** and its contributors. All credit for the original app, its design and its code belongs to them. This fork only aims to keep it updated (dependencies, builds and minor improvements), under the same GPL-3.0 license, with no claim of authorship over the original work and no affiliation with the author.
+Foca Descargas is a fork of **Seal**, originally created and maintained by **[JunkFood02](https://github.com/JunkFood02)** and its contributors. All credit for the original app, its design and its code belongs to them. This fork only aims to keep it updated (dependencies, builds and minor improvements), under the same GPL-3.0 license, with no claim of authorship over the original work and no affiliation with the author.

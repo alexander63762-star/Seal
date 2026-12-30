@@ -1,7 +1,11 @@
 @file:Suppress("UnstableApiUsage")
 
 import com.android.build.api.variant.FilterConfiguration
+import java.awt.image.BufferedImage
+import java.io.ByteArrayInputStream
 import java.io.FileInputStream
+import java.util.Base64
+import javax.imageio.ImageIO
 import java.util.Properties
 
 plugins {
@@ -24,6 +28,42 @@ val abiCodes = mapOf("armeabi-v7a" to 1, "arm64-v8a" to 2, "x86" to 3, "x86_64" 
 
 val baseVersionName = currentVersion.name
 val currentVersionCode = currentVersion.code.toInt()
+
+
+// Genera el icono launcher desde el logotipo incluido en assets/foca-logo.b64.
+val generateFocaIcon by tasks.registering {
+    doLast {
+        val encoded = file("assets/foca-logo.b64").readText().replace("\s".toRegex(), "")
+        val source = ImageIO.read(ByteArrayInputStream(Base64.getDecoder().decode(encoded)))
+        fun writeScaled(target: java.io.File, size: Int) {
+            target.parentFile.mkdirs()
+            val image = BufferedImage(size, size, BufferedImage.TYPE_INT_RGB)
+            val graphics = image.createGraphics()
+            graphics.drawImage(source, 0, 0, size, size, null)
+            graphics.dispose()
+            ImageIO.write(image, "png", target)
+        }
+        val densities = mapOf(
+            "mipmap-mdpi" to (48 to 108),
+            "mipmap-hdpi" to (72 to 162),
+            "mipmap-xhdpi" to (96 to 216),
+            "mipmap-xxhdpi" to (144 to 324),
+            "mipmap-xxxhdpi" to (192 to 432),
+        )
+        densities.forEach { (folder, sizes) ->
+            writeScaled(file("src/main/res/$folder/ic_launcher.png"), sizes.first)
+            writeScaled(file("src/main/res/$folder/ic_launcher_round.png"), sizes.first)
+            writeScaled(file("src/main/res/$folder/ic_launcher_foreground.png"), sizes.second)
+        }
+        writeScaled(file("src/main/res/drawable-nodpi/foca_launcher_foreground.png"), 432)
+    }
+}
+
+tasks.configureEach {
+    if (name.startsWith("process") && name.endsWith("Resources")) {
+        dependsOn(generateFocaIcon)
+    }
+}
 
 android {
     compileSdk = 36
@@ -110,7 +150,7 @@ android {
             }
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
-            resValue("string", "app_name", "Seal Debug")
+            resValue("string", "app_name", "Foca Descargas")
         }
     }
 
@@ -125,7 +165,7 @@ android {
         create("githubPreview") {
             dimension = "publishChannel"
             applicationIdSuffix = ".preview"
-            resValue("string", "app_name", "Seal Preview")
+            resValue("string", "app_name", "Foca Descargas")
         }
 
         create("fdroid") {
@@ -139,7 +179,7 @@ android {
     applicationVariants.all {
         outputs.all {
             (this as com.android.build.gradle.internal.api.BaseVariantOutputImpl).outputFileName =
-                "Seal-${defaultConfig.versionName}-${name}.apk"
+                "FocaDescargas-${defaultConfig.versionName}-${name}.apk"
         }
     }
 
