@@ -7,6 +7,14 @@ import java.io.FileInputStream
 import java.util.Base64
 import javax.imageio.ImageIO
 import java.util.Properties
+import org.gradle.api.DefaultTask
+import org.gradle.api.file.RegularFile
+import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.provider.ListProperty
+import org.gradle.api.tasks.Input
+import org.gradle.api.tasks.InputFile
+import org.gradle.api.tasks.OutputFiles
+import org.gradle.api.tasks.TaskAction
 
 plugins {
     alias(libs.plugins.android.application)
@@ -31,32 +39,51 @@ val currentVersionCode = currentVersion.code.toInt()
 
 
 // Genera el icono launcher desde el logotipo incluido en assets/foca-logo.b64.
-val generateFocaIcon by tasks.registering {
-    doLast {
-        val encoded = file("assets/foca-logo.b64").readText().replace("\\s+".toRegex(), "")
+// Tarea tipada con entradas/salidas declaradas para ser compatible con la
+// caché de configuración (sin capturar referencias del script).
+abstract class GenerateFocaIconTask : DefaultTask() {
+    @get:InputFile abstract val logoFile: RegularFileProperty
+
+    @get:OutputFiles abstract val outputFiles: ListProperty<RegularFile>
+
+    @get:Input abstract val iconSizes: ListProperty<Int>
+
+    @TaskAction
+    fun generate() {
+        val encoded = logoFile.get().asFile.readText().replace("\\s+".toRegex(), "")
         val source = ImageIO.read(ByteArrayInputStream(Base64.getDecoder().decode(encoded)))
-        fun writeScaled(target: java.io.File, size: Int) {
-            target.parentFile.mkdirs()
+        outputFiles.get().zip(iconSizes.get()).forEach { (target, size) ->
+            val file = target.asFile
+            file.parentFile.mkdirs()
             val image = BufferedImage(size, size, BufferedImage.TYPE_INT_RGB)
             val graphics = image.createGraphics()
             graphics.drawImage(source, 0, 0, size, size, null)
             graphics.dispose()
-            ImageIO.write(image, "png", target)
+            ImageIO.write(image, "png", file)
         }
-        val densities = mapOf(
+    }
+}
+
+val generateFocaIcon by tasks.registering(GenerateFocaIconTask::class) {
+    val densities =
+        listOf(
             "mipmap-mdpi" to (48 to 108),
             "mipmap-hdpi" to (72 to 162),
             "mipmap-xhdpi" to (96 to 216),
             "mipmap-xxhdpi" to (144 to 324),
             "mipmap-xxxhdpi" to (192 to 432),
         )
-        densities.forEach { (folder, sizes) ->
-            writeScaled(file("src/main/res/$folder/ic_launcher.png"), sizes.first)
-            writeScaled(file("src/main/res/$folder/ic_launcher_round.png"), sizes.first)
-            writeScaled(file("src/main/res/$folder/ic_launcher_foreground.png"), sizes.second)
-        }
-        writeScaled(file("src/main/res/drawable-nodpi/foca_launcher_foreground.png"), 432)
-    }
+    val outputs =
+        densities.flatMap { (folder, sizes) ->
+            listOf(
+                "src/main/res/$folder/ic_launcher.png" to sizes.first,
+                "src/main/res/$folder/ic_launcher_round.png" to sizes.first,
+                "src/main/res/$folder/ic_launcher_foreground.png" to sizes.second,
+            )
+        } + ("src/main/res/drawable-nodpi/foca_launcher_foreground.png" to 432)
+    logoFile.set(layout.projectDirectory.file("assets/foca-logo.b64"))
+    outputFiles.set(outputs.map { layout.projectDirectory.file(it.first) })
+    iconSizes.set(outputs.map { it.second })
 }
 
 tasks.configureEach {
