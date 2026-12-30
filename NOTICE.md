@@ -13,3 +13,10 @@ Todo el crédito por la aplicación original, su diseño y su código es de Junk
 ---
 
 Foca Descargas is a fork of **Seal**, originally created and maintained by **[JunkFood02](https://github.com/JunkFood02)** and its contributors. All credit for the original app, its design and its code belongs to them. This fork only aims to keep it updated (dependencies, builds and minor improvements), under the same GPL-3.0 license, with no claim of authorship over the original work and no affiliation with the author.
+
+## Componentes de terceros / Third-party components
+
+- **yt-dlp** (https://github.com/yt-dlp/yt-dlp) y los scripts **yt-dlp-ejs** (https://github.com/yt-dlp/ejs), necesarios para resolver los retos JavaScript de YouTube; yt-dlp-ejs se distribuye bajo Unlicense, con componentes MIT e ISC de sus autores.
+- **QuickJS** (https://bellard.org/quickjs/), motor JavaScript de Fabrice Bellard y Charlie Gordon, licencia MIT, incluido mediante **youtubedl-android** (https://github.com/yausername/youtubedl-android, GPL-3.0).
+
+Todo el crédito de esos componentes pertenece a sus autores originales.

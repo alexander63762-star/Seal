@@ -90,7 +90,7 @@ object DownloadUtil {
     ): Result<YoutubeDLInfo> =
         YoutubeDL.runCatching {
             ToastUtil.makeToastSuspend(context.getString(R.string.fetching_playlist_info))
-            val request = YoutubeDLRequest(playlistURL)
+            val request = YoutubeDLRequest(playlistURL).enableEjsScripts()
             with(request) {
                 //            addOption("--compat-options", "no-youtube-unavailable-videos")
                 addOption("--flat-playlist")
@@ -145,7 +145,7 @@ object DownloadUtil {
     ): Result<VideoInfo> {
         with(preferences) {
             val request =
-                YoutubeDLRequest(url).apply {
+                YoutubeDLRequest(url).enableEjsScripts().apply {
                     addOption("-o", BASENAME)
                     if (restrictFilenames) {
                         addOption("--restrict-filenames")
@@ -430,6 +430,13 @@ object DownloadUtil {
     fun getCookiesContentFromDatabase(): Result<String> =
         getCookieListFromDatabase().mapCatching { it.toCookiesFileContent() }
 
+    // YouTube exige resolver retos JavaScript (EJS): youtubedl-android 0.18.1
+    // incluye QuickJS (libqjs.so) y pasa --js-runtimes a yt-dlp; esta opción
+    // permite bajar los scripts yt-dlp-ejs compatibles desde GitHub cuando
+    // yt-dlp se actualiza dentro de la app.
+    private fun YoutubeDLRequest.enableEjsScripts(): YoutubeDLRequest =
+        this.addOption("--remote-components", "ejs:github")
+
     private fun YoutubeDLRequest.enableAria2c(): YoutubeDLRequest =
         this.addOption("--downloader", "libaria2c.so")
 
@@ -677,7 +684,7 @@ object DownloadUtil {
                             Throwable(context.getString(R.string.fetch_info_error_msg))
                         )
                 }
-            val request = YoutubeDLRequest(url)
+            val request = YoutubeDLRequest(url).enableEjsScripts()
             val pathBuilder = StringBuilder()
             val outputBuilder = StringBuilder()
 
