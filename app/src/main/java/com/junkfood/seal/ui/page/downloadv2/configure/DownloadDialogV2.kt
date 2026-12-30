@@ -401,10 +401,23 @@ private fun DownloadDialogContent(
             }
 
             is Loading -> {
-                Column(modifier = Modifier.fillMaxWidth().padding(vertical = 120.dp)) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.align(Alignment.CenterHorizontally)
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 80.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    CircularProgressIndicator()
+                    Text(
+                        text = stringResource(R.string.fetching_info),
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(top = 16.dp, start = 24.dp, end = 24.dp),
+                        textAlign = TextAlign.Center,
                     )
+                    FilledTonalButton(
+                        onClick = { onActionPost(Action.HideSheet) },
+                        modifier = Modifier.padding(top = 20.dp),
+                    ) {
+                        Text(stringResource(R.string.cancel))
+                    }
                 }
             }
 

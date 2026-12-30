@@ -57,6 +57,22 @@ object DownloadUtil {
 
     private val jsonFormat = Json { ignoreUnknownKeys = true }
 
+    // Short-lived cache so re-sharing or retrying the same link does not repeat
+    // the slow yt-dlp info fetch (YouTube JS challenge included).
+    private val videoInfoCache = LinkedHashMap<String, VideoInfo>()
+
+    private fun cachedVideoInfo(key: String): VideoInfo? =
+        synchronized(videoInfoCache) { videoInfoCache[key] }
+
+    private fun cacheVideoInfo(key: String, info: VideoInfo) {
+        synchronized(videoInfoCache) {
+            videoInfoCache[key] = info
+            while (videoInfoCache.size > 20) {
+                videoInfoCache.remove(videoInfoCache.keys.first())
+            }
+        }
+    }
+
     private const val TAG = "DownloadUtil"
 
     const val BASENAME = "%(title).200B"
@@ -143,6 +159,12 @@ object DownloadUtil {
         taskKey: String? = null,
         preferences: DownloadPreferences = DownloadPreferences.createFromPreferences(),
     ): Result<VideoInfo> {
+        val cacheKey =
+            "$url|audio=${preferences.extractAudio}|index=$playlistIndex" +
+                "|cookies=${preferences.cookies}|subs=${preferences.autoSubtitle}"
+        cachedVideoInfo(cacheKey)?.let {
+            return Result.success(it)
+        }
         with(preferences) {
             val request =
                 YoutubeDLRequest(url).enableEjsScripts().apply {
@@ -182,7 +204,7 @@ object DownloadUtil {
                     addOption("--no-playlist")
                     addOption("--socket-timeout", "5")
                 }
-            return getVideoInfo(request, taskKey)
+            return getVideoInfo(request, taskKey).onSuccess { cacheVideoInfo(cacheKey, it) }
         }
     }
 

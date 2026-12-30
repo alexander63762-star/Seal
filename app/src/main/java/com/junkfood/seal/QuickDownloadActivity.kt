@@ -134,7 +134,10 @@ class QuickDownloadActivity : ComponentActivity() {
                         DownloadDialog(
                             state = state,
                             sheetState = sheetState,
-                            config = Config(),
+                            // Quick download starts with the preset quality so the sheet
+                            // responds instantly; fetching the full format list (slow
+                            // with YouTube's JS challenge) is only on user request.
+                            config = Config(useFormatSelection = false),
                             preferences = preferences,
                             onPreferencesUpdate = { preferences = it },
                             onActionPost = { viewModel.postAction(it) },
