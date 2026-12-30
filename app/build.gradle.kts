@@ -36,13 +36,13 @@ val baseVersionName = currentVersion.name
 val currentVersionCode = currentVersion.code.toInt()
 
 
-// Genera el icono launcher desde el logotipo incluido en assets/foca-logo.b64.
+// Genera el icono launcher desde el logotipo incluido en assets/neko-logo.b64.
 // Los PNG se escriben en un directorio de build registrado como fuente de
 // recursos generada de cada variante (ver androidComponents), nunca dentro
 // del código fuente: así Gradle conoce la dependencia y no hay salidas sin
 // declarar. Al tener la mayor prioridad en la fusión de recursos, estos
 // iconos reemplazan a los PNG originales del proyecto.
-abstract class GenerateFocaIconTask : DefaultTask() {
+abstract class GenerateNekoIconTask : DefaultTask() {
     @get:InputFile abstract val logoFile: RegularFileProperty
 
     @get:OutputDirectory abstract val outputDir: DirectoryProperty
@@ -66,7 +66,7 @@ abstract class GenerateFocaIconTask : DefaultTask() {
                     "$folder/ic_launcher_round.png" to sizes.first,
                     "$folder/ic_launcher_foreground.png" to sizes.second,
                 )
-            } + ("drawable-nodpi/foca_launcher_foreground.png" to 432)
+            } + ("drawable-nodpi/neko_launcher_foreground.png" to 432)
         val root = outputDir.get().asFile
         outputs.forEach { (relativePath, size) ->
             val file = root.resolve(relativePath)
@@ -80,10 +80,10 @@ abstract class GenerateFocaIconTask : DefaultTask() {
     }
 }
 
-val generateFocaIcon =
-    tasks.register<GenerateFocaIconTask>("generateFocaIcon") {
-        logoFile.set(layout.projectDirectory.file("assets/foca-logo.b64"))
-        outputDir.set(layout.buildDirectory.dir("generated/focaRes"))
+val generateNekoIcon =
+    tasks.register<GenerateNekoIconTask>("generateNekoIcon") {
+        logoFile.set(layout.projectDirectory.file("assets/neko-logo.b64"))
+        outputDir.set(layout.buildDirectory.dir("generated/nekoRes"))
     }
 
 android {
@@ -135,8 +135,8 @@ android {
     androidComponents {
         onVariants { variant ->
             variant.sources.res?.addGeneratedSourceDirectory(
-                generateFocaIcon,
-                GenerateFocaIconTask::outputDir,
+                generateNekoIcon,
+                GenerateNekoIconTask::outputDir,
             )
             variant.outputs.forEach { output ->
                 val name =
@@ -175,7 +175,7 @@ android {
             }
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
-            resValue("string", "app_name", "Foca Descargas")
+            resValue("string", "app_name", "Neko")
         }
     }
 
@@ -190,7 +190,7 @@ android {
         create("githubPreview") {
             dimension = "publishChannel"
             applicationIdSuffix = ".preview"
-            resValue("string", "app_name", "Foca Descargas")
+            resValue("string", "app_name", "Neko")
         }
 
         create("fdroid") {
@@ -204,7 +204,7 @@ android {
     applicationVariants.all {
         outputs.all {
             (this as com.android.build.gradle.internal.api.BaseVariantOutputImpl).outputFileName =
-                "FocaDescargas-${defaultConfig.versionName}-${name}.apk"
+                "Neko-${defaultConfig.versionName}-${name}.apk"
         }
     }
 

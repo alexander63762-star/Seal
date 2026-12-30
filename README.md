@@ -1,10 +1,12 @@
-> **Foca Descargas para Android** — Fork permitido de [Seal](https://github.com/JunkFood02/Seal), creado originalmente por **[JunkFood02](https://github.com/JunkFood02)** y sus contribuidores, a quienes pertenece todo el crédito por la aplicación original. Esta versión solo cambia el nombre visible, el logotipo, quita el apartado Patrocinador y mantiene el proyecto actualizado, bajo la misma licencia GPL-3.0. No es un proyecto creado desde cero ni está afiliado al autor original. Ver [NOTICE.md](NOTICE.md).
+> **Neko para Android** — Fork permitido de [Seal](https://github.com/JunkFood02/Seal), creado originalmente por **[JunkFood02](https://github.com/JunkFood02)** y sus contribuidores, a quienes pertenece todo el crédito por la aplicación original. Esta versión solo cambia el nombre visible, el logotipo, quita el apartado Patrocinador y mantiene el proyecto actualizado, bajo la misma licencia GPL-3.0. No es un proyecto creado desde cero ni está afiliado al autor original. Ver [NOTICE.md](NOTICE.md).
 >
-> **Descargar:** [Foca Descargas v0.1.0-beta para Android](https://github.com/alexander63762-star/Seal/releases/tag/v0.1.0-beta)
+> **Descargar:** [Neko v0.2.0-beta para Android](https://github.com/alexander63762-star/Seal/releases/tag/v0.2.0-beta)
+>
+> En la v0.1.0-beta la aplicación se llamó **Foca Descargas**; desde la v0.2.0-beta se llama **Neko**, con logotipo de gato.
 
 <div align="center">
 
-# Foca Descargas
+# Neko
 
 ### Descargador de video y audio para Android
 
